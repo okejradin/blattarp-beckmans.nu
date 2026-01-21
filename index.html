@@ -1,227 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
+<meta charset="utf-8">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Freedom in Iran</title>
-
-<video autoplay muted loop playsinline id="bg-video">
-  <source src="https://cdn.jsdelivr.net/gh/okejradin/bg-video@main/bgvideo.mp4" type="video/mp4">
-</video>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-
-#bg-video {
-  position: fixed;
-  top: 0;
-  left: 0;
-  min-width: 100%;
-  min-height: 100%;
-  object-fit: cover;
-  z-index: -1;
-}
-
-body {
-  margin: 0;
-  background: black;
-  color: #ccc;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-}
-
-.container {
-  width: 360px;
+.content {
+  position: relative;
+  color: white;
   text-align: center;
+  padding-top: 20vh;
 }
 
-.label {
-  font-size: 24px;
-  margin-bottom: 16px;
-  letter-spacing: 2px;
-  animation: flicker 7s infinite;
+/* === ORIGINALSTYLING === */
+.texten {
+  color: yellow;
+  font-size:400px;
+  font-style: italic;
+  text-shadow: 0 0 0px #FFD700;
+  animation: glow 2s infinite alternate;
+  text-align: center;         /* Centrerar rubriken */
+  display: block;             /* Blocknivå */
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.bar-bg {
-  background: #080808;
-  border: 1px solid #111;
-  border-radius: 20px;
-  overflow: hidden;
-  height: 18px;
-  box-shadow: 0 0 10px black;
+.inte, .så, .många, .men, .vi, .finns, .stats {
+  color: yellow;
+  font-size: 200px;
+  font-style: italic;
+  text-shadow: 0 0 0px #FFD700;
+  margin-top: 250px;
+  animation: glow 2s infinite alternate;
 }
 
-.bar-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #200, #500, #030);
-  animation: pulse 5s infinite;
+.så, .men, .finns {
+  text-align: right;
 }
 
-.percent {
-  margin-top: 8px;
-  font-size: 13px;
-  opacity: 0.5;
+.stats {
+  font-size: 60px;
+  text-align: center;
+  margin: 100px;   
 }
 
-.message {
-  margin-top: 20px;
-  font-size: 14px;
-  opacity: 0.6;
-  min-height: 20px;
-  transition: opacity 1s;
+@keyframes glow {
+  0%   { text-shadow: 0 0 0px #FFD700; }
+  50%  { text-shadow: 0 0 8px #FFD700; }
+  100% { text-shadow: 0 0 0px #FFD700; }
 }
 
-@keyframes flicker {
-  0%, 100% { opacity: 1; }
-  94% { opacity: 1; }
-  95% { opacity: 0.3; }
-  96% { opacity: 1; }
-  97% { opacity: 0.4; }
+/* === SCROLL-ANIMATION === */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
 }
 
-@keyframes pulse {
-  0%,100% { filter: brightness(0.6); }
-  50% { filter: brightness(1.1); }
+.scroll-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* ===== MOBILFIX (funkar nu tack vare viewport) ===== */
-@media (max-width: 700px) {
+/* === MOBILANPASSNING === */
+@media (max-width: 768px) {
 
-  .container {
-    width: 95%;
+  /* Rubrik “21” blir större och centrerad */
+  .texten {
+    font-size: 150px !important;
+    line-height: 1.1;
+    margin-top: 50vh;
+    transform: translateY(-50%);
+    text-align: center;
   }
 
-  .label {
-    font-size: 20px;
+  /* Alla ord blir mindre, men behåller layout */
+  .inte, .så, .många, .men, .vi, .finns {
+    font-size: 60px !important;
+    margin-top: 150px; /* startar längre ner */
   }
 
-  .percent {
-    font-size: 10px;
+  /* Fakta-stycken startar längre ner, med lite luft mellan dem */
+  .stats:first-of-type {
+    font-size: 24px !important;
+    margin: 250px 20px 20px 20px; /* start längre ner, lite mellanrum under */
   }
 
-  .message {
-    font-size: 10px;
-  }
-
-  .bar-bg {
-    height: 20px;
+  .stats:last-of-type {
+    font-size: 24px !important;
+    margin: 20px 20px 50px 20px; /* lagom mellanrum under */
   }
 
 }
-
 </style>
 </head>
 
-<body>
+<body style="background-color:blue;">
 
-<div class="container">
-  <div class="label">FREEDOM IN IRAN</div>
-  <div class="bar-bg">
-    <div class="bar-fill" id="bar"></div>
-  </div>
-  <div class="percent" id="percent">0.00%</div>
-  <div class="message" id="message"></div>
-</div>
+<h1 class="texten">22</h1>
+
+<h2 class="inte scroll-animate"> Inte </h2>
+<h3 class="så scroll-animate"> så </h3>
+<h4 class="många scroll-animate"> många </h4>
+<h5 class="men scroll-animate"> men </h5>
+<h6 class="vi scroll-animate"> vi </h6>
+<h6 class="finns scroll-animate"> finns </h6>
+
+<p class="stats scroll-animate">
+Under läsåret 2025-2026 har 19 av totalt 144 studenter vid Beckmans Designhögskola icke-europeisk bakgrund. Detta motsvarar cirka 13 procent av studentgruppen.
+</p>
+
+<p class="stats scroll-animate">
+Under läsåret 2025-2026 har 3 av totalt 37 anställda vid Beckmans Designhögskola icke-europeisk bakgrund. Detta motsvarar cirka 8 procent av personalen.
+</p>
 
 <script>
-const bar = document.getElementById("bar");
-const percentText = document.getElementById("percent");
-const message = document.getElementById("message");
-
-let value = 0;
-let direction = 1;
-let target = randomTarget();
-
-function randomTarget() {
-  return Math.random() * 31 + 2;
-}
-
-function randomPause() {
-  return Math.random() < 0.05;
-}
-
-setInterval(() => {
-  if (randomPause()) return;
-
-  value += 0.04 * direction;
-
-  if (value >= target) direction = -1;
-  if (value <= 0) {
-    direction = 1;
-    target = randomTarget();
-  }
-
-  bar.style.width = value + "%";
-  percentText.textContent = value.toFixed(2) + "%";
-}, 60);
-
-const messages = [
-  "Not yet.",
-  "Still waiting.",
-  "This may take generations.",
-  "This might take longer than expected.",
-];
-
-setInterval(() => {
-  if (Math.random() < 0.5) {
-    message.style.opacity = 0;
-    setTimeout(() => {
-      message.textContent = messages[Math.floor(Math.random() * messages.length)];
-      message.style.opacity = 0.6;
-    }, 1000);
-  }
-}, 5000);
-
-let audioStarted = false;
-
-let audioCtx;
-let whiteNoise;
-let gainNode;
-let isPlaying = false;
-
-function toggleNoise() {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-    const bufferSize = 2 * audioCtx.sampleRate;
-    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-    const output = noiseBuffer.getChannelData(0);
-
-    for (let i = 0; i < bufferSize; i++) {
-      output[i] = Math.random() * 2 - 1;
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    } else {
+      // När man scrollar upp, tar bort 'visible' så animationen kan triggas igen
+      entry.target.classList.remove("visible");
     }
+  });
+}, {
+  threshold: 0.2
+});
 
-    whiteNoise = audioCtx.createBufferSource();
-    whiteNoise.buffer = noiseBuffer;
-    whiteNoise.loop = true;
-
-    gainNode = audioCtx.createGain();
-    gainNode.gain.value = 0.005; // Volym
-
-    whiteNoise.connect(gainNode);
-    gainNode.connect(audioCtx.destination);
-    whiteNoise.start();
-    isPlaying = true;
-    return;
-  }
-
-  if (isPlaying) {
-    gainNode.gain.value = 0;
-    isPlaying = false;
-  } else {
-    gainNode.gain.value = 0.005;
-    isPlaying = true;
-  }
-}
-
-document.addEventListener("click", toggleNoise);
-document.addEventListener("touchstart", toggleNoise);
-
-
-
+document.querySelectorAll('.scroll-animate').forEach(el => {
+  observer.observe(el);
+});
 </script>
 
 </body>
